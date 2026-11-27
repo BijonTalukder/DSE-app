@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Hind;src:url("../../assets/fonts/HindSiliguri-Bold.ttf");font-weight:700}
+html,body{margin:0;width:512px;height:512px;overflow:hidden;background:#0A0A0B}
+.bg{position:absolute;inset:0;background:
+  radial-gradient(120% 90% at 30% 15%,#26262A 0%,#111113 55%,#0A0A0B 100%)}
+svg{position:absolute;inset:0}
+</style></head><body>
+<div class="bg"></div>
+<svg width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22C55E" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#22C55E" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- rising sparkline under the letter -->
+  <path d="M104 420 L184 398 L240 410 L304 370 L352 382 L408 334 L408 452 L104 452 Z" fill="url(#fill)"/>
+  <path d="M104 420 L184 398 L240 410 L304 370 L352 382 L408 334" fill="none" stroke="#22C55E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="408" cy="334" r="20" fill="#22C55E"/>
+  <circle cx="408" cy="334" r="8" fill="#0A0A0B"/>
+  <text x="256" y="300" text-anchor="middle" font-family="Hind" font-weight="700" font-size="300" fill="#FFFFFF">৳</text>
+</svg>
+</body></html>

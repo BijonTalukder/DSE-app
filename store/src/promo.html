@@ -1,0 +1,146 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Promo video, 1920x1080. window.render(t) draws the frame at t seconds; window.DURATION is the length. -->
+<style>
+@font-face{font-family:Hind;src:url("../../assets/fonts/HindSiliguri-Bold.ttf");font-weight:700}
+@font-face{font-family:Hind;src:url("../../assets/fonts/HindSiliguri-Medium.ttf");font-weight:500}
+@font-face{font-family:Jakarta;src:url("../../assets/fonts/PlusJakartaSans.ttf");font-weight:200 800}
+:root{--bg:#0A0A0B;--line:#2A2A2F;--mut:#9A9AA3;--up:#22C55E}
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:#fff}
+.bg{position:absolute;inset:0;background:
+  radial-gradient(50% 70% at 72% 50%,rgba(34,197,94,.12) 0%,rgba(34,197,94,0) 70%),
+  radial-gradient(60% 80% at 0% 0%,#1C1C20 0%,rgba(10,10,11,0) 70%)}
+.layer{position:absolute;inset:0;opacity:0}
+/* intro / outro */
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.center img{width:220px;height:220px;border-radius:52px;box-shadow:0 0 0 2px var(--line),0 40px 100px rgba(0,0,0,.6)}
+.center .name{font:800 96px Jakarta;letter-spacing:-.03em;margin-top:44px}
+.center .tag{font:500 46px Hind;color:var(--mut);margin-top:10px}
+.center .note{font:500 30px Hind;color:var(--mut);margin-top:40px;opacity:.8}
+.cta{margin-top:40px;font:700 40px Hind;background:#fff;color:#000;padding:18px 44px;border-radius:999px}
+/* scenes */
+.cap{position:absolute;left:150px;top:0;bottom:0;width:820px;display:flex;flex-direction:column;justify-content:center}
+.kick{display:flex;align-items:center;gap:14px;font:600 32px Hind;color:var(--mut);margin-bottom:28px}
+.kick i{width:14px;height:14px;border-radius:50%;background:var(--up)}
+.kick .n{font:700 28px Jakarta;color:#fff;opacity:.45;margin-right:6px}
+.cap h1{margin:0;font:700 104px/1.16 Hind}
+.cap p{margin:30px 0 0;font:500 44px/1.4 Hind;color:var(--mut)}
+.phone{position:absolute;left:1200px;top:70px;width:470px;border-radius:66px;padding:15px;background:#1A1A1D;
+  box-shadow:0 0 0 2px var(--line),0 60px 140px rgba(0,0,0,.7)}
+.screen{border-radius:52px;overflow:hidden;background:#000;height:918px;position:relative}
+.status{height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font:600 18px Jakarta;position:relative;z-index:1;background:#000}
+.screen img{display:block;width:100%;position:absolute;top:38px;left:0}
+.brand{position:absolute;left:150px;bottom:84px;display:flex;align-items:center;gap:16px;font:800 34px Jakarta;opacity:.9}
+.brand img{width:52px;height:52px;border-radius:13px}
+.disc{position:absolute;left:150px;bottom:34px;font:500 22px Hind;color:var(--mut);opacity:.7}
+</style></head><body>
+<div class="bg"></div>
+
+<div class="layer center" id="intro">
+  <img id="introIcon" src="../icon-512.png" alt="">
+  <div class="name" id="introName">ShareShikhi</div>
+  <div class="tag" id="introTag">আসল বাজার, ভার্চুয়াল টাকা</div>
+</div>
+
+<div id="scenes"></div>
+
+<div class="layer center" id="outro">
+  <img src="../icon-512.png" alt="">
+  <div class="name">ShareShikhi</div>
+  <div class="tag">ঝুঁকি ছাড়া শেয়ার বাজার শিখুন</div>
+  <div class="cta">আজই শুরু করুন</div>
+  <div class="note">শিক্ষামূলক অ্যাপ · আসল টাকা বা আসল ট্রেড নেই</div>
+</div>
+
+<div class="brand" id="brand"><img src="../icon-512.png" alt="">ShareShikhi</div>
+<div class="disc" id="disc">নমুনা ডেটা · শিক্ষামূলক সিমুলেটর</div>
+
+<script>
+const SCENES = [
+  ['01_home', 'হোম', 'আসল DSE দাম,<br>ভার্চুয়াল টাকা', 'এক লাখ টাকা দিয়ে শুরু, কোনো ঝুঁকি নেই', 0.10],
+  ['02_market', 'বাজার', 'পুরো বাজার<br>এক জায়গায়', 'গেইনার, লুজার, বেশি লেনদেন', 0.12],
+  ['03_stock', 'চার্ট', 'চার্ট দেখে<br>সিদ্ধান্ত নিন', 'প্রতিটা শব্দের সহজ বাংলা ব্যাখ্যা', 0.10],
+  ['04_order', 'অর্ডার', 'কেনার আগেই<br>মোট খরচ দেখুন', 'ব্রোকারেজ ফি-সহ পুরো হিসাব', 0.10],
+  ['05_portfolio', 'পোর্টফোলিও', 'লাভ-ক্ষতি<br>এক নজরে', 'কোন খাতে কত টাকা, সব পরিষ্কার', 0.12],
+  ['06_learn', 'শিখুন', '৫ মিনিটের<br>বাংলা লেসন', 'কুইজ দিয়ে শিখুন, স্ট্রিক ধরে রাখুন', 0.10],
+  ['07_rank', 'র‍্যাঙ্ক', 'সবার সাথে<br>প্রতিযোগিতা', 'রিটার্ন % দিয়ে র‍্যাঙ্ক, সবার শুরু সমান', 0.06],
+];
+const INTRO = 3.2, SCENE = 3.6, FADE = 0.45, OUTRO = 4.2;
+window.DURATION = INTRO + SCENES.length * SCENE + OUTRO;
+
+const root = document.getElementById('scenes');
+const els = SCENES.map(([file, kick, h, p], i) => {
+  const d = document.createElement('div');
+  d.className = 'layer';
+  d.innerHTML = `
+    <div class="cap"><div class="kick"><span class="n">0${i + 1}</span><i></i>${kick}</div><h1>${h}</h1><p>${p}</p></div>
+    <div class="phone"><div class="screen">
+      <div class="status"><span>11:23</span><span>
+        <svg width="24" height="15" viewBox="0 0 34 22"><rect x="0" y="14" width="6" height="8" rx="1.5" fill="#fff"/><rect x="9" y="9" width="6" height="13" rx="1.5" fill="#fff"/><rect x="18" y="4" width="6" height="18" rx="1.5" fill="#fff"/><rect x="27" y="0" width="6" height="22" rx="1.5" fill="#fff" opacity=".35"/></svg>
+      </span></div>
+      <img src="../../test/screenshots/out/${file}.png" alt="">
+    </div></div>`;
+  root.appendChild(d);
+  return {
+    d,
+    cap: d.querySelector('.cap'),
+    kick: d.querySelector('.kick'), h: d.querySelector('h1'), p: d.querySelector('p'),
+    phone: d.querySelector('.phone'), img: d.querySelector('.screen img'),
+  };
+});
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (x) => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const inOut = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+// 0 → 1 over [a, a+len]
+const ramp = (t, a, len) => clamp((t - a) / len);
+
+window.render = (t) => {
+  // intro
+  const intro = document.getElementById('intro');
+  const iOut = 1 - ramp(t, INTRO - FADE, FADE);
+  intro.style.opacity = Math.min(ease(ramp(t, 0, .6)), iOut);
+  document.getElementById('introIcon').style.transform = `scale(${.7 + .3 * ease(ramp(t, 0, .9))})`;
+  const nm = ease(ramp(t, .5, .8)), tg = ease(ramp(t, .9, .8));
+  document.getElementById('introName').style.cssText = `opacity:${nm};transform:translateY(${(1 - nm) * 30}px)`;
+  document.getElementById('introTag').style.cssText = `opacity:${tg};transform:translateY(${(1 - tg) * 30}px)`;
+
+  // scenes
+  els.forEach((e, i) => {
+    const s = INTRO + i * SCENE;
+    const end = INTRO + (i + 1) * SCENE;
+    const local = t - s;
+    const vis = Math.min(ease(ramp(t, s, FADE)), 1 - ramp(t, end - .35, .35));
+    e.d.style.opacity = vis;
+    if (vis <= 0) return;
+    const k = ease(ramp(local, .05, .6)), h = ease(ramp(local, .15, .7)), p = ease(ramp(local, .3, .7));
+    e.kick.style.cssText = `opacity:${k};transform:translateX(${(1 - k) * -40}px)`;
+    e.h.style.cssText = `opacity:${h};transform:translateX(${(1 - h) * -60}px)`;
+    e.p.style.cssText = `opacity:${p};transform:translateX(${(1 - p) * -60}px)`;
+    const ph = ease(ramp(local, 0, .8));
+    e.phone.style.transform = `translateY(${(1 - ph) * 120}px) rotate(${(1 - ph) * 3}deg)`;
+    // gentle push-in instead of scrolling, so the nav bar stays put
+    const z = inOut(ramp(local, .6, SCENE - .6));
+    e.phone.style.transform += ` scale(${1 + .025 * z})`;
+  });
+
+  // outro
+  const os = INTRO + SCENES.length * SCENE;
+  const o = ease(ramp(t, os, .7));
+  const outro = document.getElementById('outro');
+  outro.style.opacity = o;
+  outro.style.transform = `scale(${.96 + .04 * o})`;
+
+  // brand + disclaimer only during scenes
+  const sv = Math.min(ease(ramp(t, INTRO - .2, .5)), 1 - ramp(t, os - .2, .5));
+  document.getElementById('brand').style.opacity = sv * .9;
+  document.getElementById('disc').style.opacity = sv * .7;
+};
+
+window.ready = Promise.all([
+  document.fonts.ready,
+  ...[...document.images].map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; })),
+]).then(() => { window.render(0); return true; });
+</script>
+</body></html>

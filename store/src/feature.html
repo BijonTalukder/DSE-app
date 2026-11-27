@@ -1,0 +1,53 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Hind;src:url("../../assets/fonts/HindSiliguri-Bold.ttf");font-weight:700}
+@font-face{font-family:Hind;src:url("../../assets/fonts/HindSiliguri-Medium.ttf");font-weight:500}
+@font-face{font-family:Jakarta;src:url("../../assets/fonts/PlusJakartaSans.ttf");font-weight:200 800}
+:root{--bg:#0A0A0B;--card:#151517;--line:#26262A;--fg:#FFFFFF;--mut:#8A8A93;--up:#22C55E;--down:#EF4444}
+*{box-sizing:border-box}
+html,body{margin:0;width:1024px;height:500px;overflow:hidden;background:var(--bg);color:var(--fg)}
+.bg{position:absolute;inset:0;background:
+  radial-gradient(60% 90% at 78% 40%,rgba(34,197,94,.14) 0%,rgba(34,197,94,0) 60%),
+  radial-gradient(70% 100% at 10% 0%,#1C1C1F 0%,var(--bg) 60%)}
+.left{position:absolute;left:72px;top:0;bottom:0;width:470px;display:flex;flex-direction:column;justify-content:center}
+.brand{display:flex;align-items:center;gap:16px;margin-bottom:30px}
+.brand img{width:64px;height:64px;border-radius:16px;box-shadow:0 0 0 1px var(--line)}
+.brand span{font:800 34px Jakarta;letter-spacing:-.02em}
+h1{margin:0;font:700 50px/1.22 Hind}
+h1 em{font-style:normal;color:var(--mut)}
+p{margin:18px 0 0;font:500 23px/1.4 Hind;color:var(--mut)}
+.phone{position:absolute;right:70px;top:46px;width:330px;height:520px;border-radius:44px;background:#0E0E10;
+  box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(0,0,0,.6);padding:26px 22px;transform:rotate(-6deg)}
+.lab{font:500 15px Hind;color:var(--mut)}
+.bal{font:700 40px Jakarta;letter-spacing:-.02em;margin:4px 0 2px}
+.bal small{color:var(--mut);font-weight:600}
+.chg{font:600 15px Jakarta;color:var(--up)}
+.chart{margin:16px -4px 18px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.badge{width:36px;height:36px;border-radius:10px;background:#222226;display:grid;place-items:center;font:700 12px Jakarta}
+.nm{flex:1;font:700 15px Jakarta}.nm div{font:500 12px Hind;color:var(--mut)}
+.px{text-align:right;font:700 15px Jakarta}.px div{font:600 12px Jakarta}
+.up{color:var(--up)}.down{color:var(--down)}
+</style></head><body>
+<div class="bg"></div>
+<div class="left">
+  <div class="brand"><img src="../icon-512.png" alt=""><span>ShareShikhi</span></div>
+  <h1>আসল বাজার,<br><em>ভার্চুয়াল টাকা।</em></h1>
+  <p>DSE-এর আসল দামে ঝুঁকি ছাড়া<br>শেয়ার কেনাবেচা শিখুন।</p>
+</div>
+<div class="phone">
+  <div class="lab">মোট সম্পদ</div>
+  <div class="bal">৳1,08,452<small>.60</small></div>
+  <div class="chg">▲ ৳8,452.60 (8.45%)</div>
+  <svg class="chart" width="290" height="120" viewBox="0 0 290 120">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22C55E" stop-opacity=".40"/><stop offset="1" stop-color="#22C55E" stop-opacity="0"/></linearGradient></defs>
+    <path d="M0 96 L26 88 L50 92 L76 74 L100 80 L126 62 L150 68 L176 46 L200 52 L226 30 L250 38 L290 12 L290 120 L0 120Z" fill="url(#g)"/>
+    <path d="M0 96 L26 88 L50 92 L76 74 L100 80 L126 62 L150 68 L176 46 L200 52 L226 30 L250 38 L290 12" fill="none" stroke="#22C55E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  </svg>
+  <div class="row"><div class="badge">GP</div><div class="nm">GP<div>টেলিকম</div></div><div class="px">৳284.20<div class="up">+1.21%</div></div></div>
+  <div class="row"><div class="badge">SQ</div><div class="nm">SQURPHARMA<div>ওষুধ</div></div><div class="px">৳213.50<div class="up">+0.66%</div></div></div>
+  <div class="row"><div class="badge">BX</div><div class="nm">BEXIMCO<div>বস্ত্র</div></div><div class="px">৳115.60<div class="down">−0.86%</div></div></div>
+</div>
+</body></html>

@@ -1,0 +1,7 @@
+{
+  "name": "store-tools",
+  "private": true,
+  "description": "Renders the Play Store promo video from ../src/promo.html",
+  "scripts": { "video": "node render-video.js ../video/shareshikhi-promo-1080p.mp4 30" },
+  "dependencies": { "ffmpeg-static": "5.2.0", "puppeteer-core": "23.11.1" }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Renders the icon at any size. Hash: #<mode>,<px>  mode = full | fg | bg | mono -->
+<style>
+@font-face{font-family:Hind;src:url("../../assets/fonts/HindSiliguri-Bold.ttf");font-weight:700}
+html,body{margin:0;overflow:hidden;background:transparent}
+svg{display:block}
+</style></head><body>
+<svg id="s" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="15%" r="110%">
+      <stop offset="0" stop-color="#26262A"/><stop offset=".55" stop-color="#111113"/><stop offset="1" stop-color="#0A0A0B"/>
+    </radialGradient>
+    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22C55E" stop-opacity=".45"/><stop offset="1" stop-color="#22C55E" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect id="back" width="512" height="512" fill="url(#bg)"/>
+  <g id="mark">
+    <path id="area" d="M104 420 L184 398 L240 410 L304 370 L352 382 L408 334 L408 452 L104 452 Z" fill="url(#fill)"/>
+    <path class="g" d="M104 420 L184 398 L240 410 L304 370 L352 382 L408 334" fill="none" stroke="#22C55E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle class="gf" cx="408" cy="334" r="20" fill="#22C55E"/>
+    <circle id="hole" cx="408" cy="334" r="8" fill="#0A0A0B"/>
+    <text class="w" x="256" y="300" text-anchor="middle" font-family="Hind" font-weight="700" font-size="300" fill="#FFFFFF">৳</text>
+  </g>
+</svg>
+<script>
+const [mode, px] = location.hash.slice(1).split(',');
+const s = document.getElementById('s'); s.setAttribute('width', px); s.setAttribute('height', px);
+const m = document.getElementById('mark');
+if (mode === 'fg' || mode === 'mono') {
+  document.getElementById('back').remove();
+  // keep the mark inside the adaptive-icon safe zone (66 of 108 dp)
+  m.setAttribute('transform', 'translate(256 268) scale(.78) translate(-256 -268)');
+  document.getElementById('hole').setAttribute('fill', 'none');
+  document.getElementById('hole').outerHTML = '';
+}
+if (mode === 'mono') {
+  document.getElementById('area').remove();
+  m.querySelectorAll('.g').forEach(e => e.setAttribute('stroke', '#FFFFFF'));
+  m.querySelectorAll('.gf').forEach(e => e.setAttribute('fill', '#FFFFFF'));
+}
+if (mode === 'bg') m.remove();
+</script>
+</body></html>

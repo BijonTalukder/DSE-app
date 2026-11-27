@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Needed by the Flutter tool for hot reload and debugging. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Debug builds talk to the local backend over plain HTTP (http://10.0.2.2:5000).
+         Release builds only allow HTTPS. -->
+    <application android:usesCleartextTraffic="true"/>
+</manifest>
